@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alpha Ads Agency — Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090f;
+  --surface:#12121c;
+  --surface2:#181826;
+  --border:#26263a;
+  --text:#f4f4f8;
+  --muted:#8e8ea8;
+  --accent:#ff6b00;
+  --accent2:#7c3aed;
+  --ok:#10b981;
+  --ok-bg:rgba(16,185,129,.12);
+  --wa:#f59e0b;
+  --wa-bg:rgba(245,158,11,.13);
+  --bad:#ef4444;
+  --bad-bg:rgba(239,68,68,.13);
+  --grad:linear-gradient(135deg,#ff6b00 0%,#ff2e63 55%,#7c3aed 100%);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 15% 0%,rgba(255,107,0,.14),transparent 36%),
+    radial-gradient(circle at 85% 10%,rgba(124,58,237,.16),transparent 38%),
+    var(--bg);
+  color:var(--text);
+  font:14px/1.5 'Inter',system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+}
+main{max-width:600px;margin:auto;padding:18px 14px 104px}
+
+/* Header */
+.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:4px 2px}
+.brand-left h1{
+  margin:0;font:700 22px 'Space Grotesk',sans-serif;letter-spacing:-.02em;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.brand-left p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.live-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;color:var(--ok);
+  background:var(--ok-bg);border:1px solid rgba(16,185,129,.3);
+  padding:5px 10px;border-radius:999px;
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+
+/* Cards */
+.card{
+  background:rgba(18,18,28,.88);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:15px;
+  margin-bottom:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.32);
+}
+.section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  font:700 14px 'Space Grotesk',sans-serif;margin:0 0 10px;color:#fff;
+}
+
+/* Stats Grid */
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:12px 6px;text-align:center;
+}
+.stat b{display:block;font:700 24px 'Space Grotesk',sans-serif;line-height:1.1}
+.stat span{font-size:11px;color:var(--muted);font-weight:500}
+.stat.ok b{color:var(--ok)}.stat.wa b{color:var(--wa)}.stat.bad b{color:var(--bad)}
+
+/* Wallet Hero Card */
+.wallet{
+  grid-column:1/-1;
+  background:linear-gradient(145deg,#18142c 0%,#12121f 60%,#1c1315 100%);
+  border:1px solid rgba(255,107,0,.35);
+  border-radius:18px;
+  padding:16px;
+  position:relative;overflow:hidden;
+}
+.wallet::after{
+  content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;
+  background:radial-gradient(circle,rgba(255,107,0,.22),transparent 70%);
+  pointer-events:none;
+}
+.wallet-lbl{font-size:12px;color:#ffb480;font-weight:600}
+.wallet-amt{font:700 32px 'Space Grotesk',sans-serif;margin:2px 0 12px;color:#fff}
+.money-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  border-top:1px solid rgba(255,255,255,.08);
+  padding-top:12px;margin-bottom:8px;
+}
+.money-box small{display:block;font-size:10px;color:var(--muted);margin-bottom:2px}
+.money-box strong{font-size:14px;color:#fff}
+.owe-row{
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);
+  border-radius:10px;padding:8px 11px;margin-top:6px;cursor:pointer;
+}
+.owe-row:hover{border-color:rgba(255,107,0,.4)}
+.owe-row span{font-weight:600;font-size:13px}
+.owe-row strong{color:var(--wa);font-size:13px}
+
+/* Form */
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:10px}
+input,select{
+  width:100%;min-width:0;
+  font:14px 'Inter',sans-serif;
+  color:var(--text);
+  background:#0d0d16;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 12px;
+  margin-top:5px;
+  transition:border-color .15s,box-shadow .15s;
+}
+input:focus,select:focus{
+  outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(255,107,0,.15);
+}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row>*{flex:1;min-width:120px}
+
+/* Telegram Auto-Detect Box */
+.tg-box{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(124,58,237,.08);
+  border:1px dashed rgba(124,58,237,.4);
+  border-radius:12px;padding:10px;margin-top:10px;
+}
+.dp-wrap{
+  position:relative;width:52px;height:52px;flex-shrink:0;
+  border-radius:50%;overflow:hidden;
+  background:#1f1f30;border:2px solid var(--accent2);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:#fff;font-size:18px;
+}
+.dp-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.tg-meta{flex:1;min-width:0}
+.tg-status{font-size:11px;color:#c4b5fd;margin-bottom:4px}
+.tg-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* Buttons */
+button,a.btn{
+  font:600 12.5px 'Inter',sans-serif;
+  color:var(--text);
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:8px 12px;
+  min-height:36px;
+  cursor:pointer;text-align:center;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  transition:transform .1s,border-color .15s,background .15s;
+}
+button:active,a.btn:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.main{
+  width:100%;background:var(--grad);border:0;color:#fff;
+  font-weight:700;font-size:14px;min-height:44px;border-radius:12px;margin-top:12px;
+  box-shadow:0 6px 20px rgba(255,107,0,.28);
+}
+.btn-xs{padding:5px 9px;min-height:28px;font-size:11px;border-radius:8px}
+.btn-wa{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.35);color:#6ee7b7}
+.btn-danger{color:#fca5a5;border-color:rgba(239,68,68,.3)}
+
+/* Client Card */
+.c-head{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.c-dp{
+  width:46px;height:46px;border-radius:50%;flex-shrink:0;overflow:hidden;
+  background:linear-gradient(135deg,#2a2448,#1a1a2e);
+  border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#fff;
+}
+.c-dp img{width:100%;height:100%;object-fit:cover}
+.c-title{flex:1;min-width:0}
+.cname{display:block;font:700 16px 'Space Grotesk',sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-sub{font-size:11.5px;color:var(--muted)}
+.tag{
+  font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;
+  border:1px solid currentColor;
+}
+.tag.ok{color:var(--ok);background:var(--ok-bg)}
+.tag.wa{color:var(--wa);background:var(--wa-bg)}
+.tag.bad{color:var(--bad);background:var(--bad-bg)}
+
+.bar{height:6px;background:#222233;border-radius:99px;overflow:hidden;margin:8px 0 10px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.bar.wa i{background:var(--wa)}.bar.bad i{background:var(--bad)}
+
+.info-line{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#0d0d16;border:1px solid var(--border);border-radius:10px;
+  padding:8px 10px;margin-top:7px;
+}
+.info-line>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.info-line small{display:block;font-size:10.5px;color:var(--muted)}
+.info-line span{font-size:13px;color:#fff;font-weight:500}
+
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.acts>*{flex:1;min-width:86px}
+
+.mu{color:var(--muted);font-size:12px}
+#preview{margin:8px 0 0;font-size:12px;color:#ffb480;font-weight:500}
+[hidden]{display:none!important}
+
+/* Bottom Dock */
+.dock{
+  position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  max-width:576px;margin:auto;
+  display:flex;gap:6px;
+  background:rgba(16,16,26,.92);backdrop-filter:blur(16px);
+  border:1px solid var(--border);border-radius:16px;
+  padding:6px;z-index:99;
+  box-shadow:0 10px 35px rgba(0,0,0,.6);
+}
+.dock button{
+  flex:1;background:transparent;border:0;color:var(--muted);font-weight:600;border-radius:11px;min-height:40px;
+}
+.dock button:hover,.dock button:active{background:rgba(255,255,255,.06);color:#fff}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <div class="brand-left">
+      <h1>ALPHA ADS AGENCY</h1>
+      <p id="info">Loading workspace…</p>
+    </div>
+    <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+  </div>
+
+  <div id="stats"></div>
+
+  <!-- Add / Edit Form -->
+  <div class="card" id="formCard">
+    <div class="section-title"><span id="formHeading">⚡ Naya Ad Setup</span><button class="btn-xs" id="resetBtn" type="button">Reset</button></div>
+
+    <label>Client ka naam
+      <input id="name" list="clients" placeholder="e.g. Rahul Trades" maxlength="80">
+      <datalist id="clients"></datalist>
+    </label>
+
+    <label>Telegram Channel Link (auto-detect name &amp; DP)
+      <input id="chLink" type="url" placeholder="https://t.me/channelname" maxlength="300">
+    </label>
+
+    <div class="tg-box">
+      <div class="dp-wrap" id="dpPreviewWrap">📢</div>
+      <div class="tg-meta">
+        <div class="tg-status" id="tgStatus">Link dalte hi Channel Name + DP auto-detect hoga</div>
+        <div class="tg-actions">
+          <button type="button" class="btn-xs" id="fetchTgBtn">🔍 Detect Now</button>
+          <label class="btn-xs" style="margin:0;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:5px 9px;cursor:pointer;color:#fff;display:inline-flex;align-items:center">
+            🖼️ DP Upload <input type="file" id="dpFile" accept="image/*" hidden>
+          </label>
+          <button type="button" class="btn-xs btn-danger" id="clearDpBtn" hidden>Remove DP</button>
+        </div>
+      </div>
+    </div>
+
+    <label>Channel ka naam (same font kept!)
+      <input id="channel" placeholder="Auto-filled from Telegram or type manually" maxlength="120">
+    </label>
+
+    <label>Landing page link (optional)
+      <input id="link" type="url" placeholder="https://…" maxlength="500">
+    </label>
+
+    <div class="row">
+      <label>Setup date<input id="start" type="date"></label>
+      <label>Kitne din<input id="days" type="number" min="1" max="3650" inputmode="numeric" placeholder="7"></label>
+    </div>
+
+    <div class="row">
+      <label>Total payment ₹<input id="fee" type="number" min="0" inputmode="numeric" placeholder="1500"></label>
+      <label>Mila hua ₹<input id="paid" type="number" min="0" inputmode="numeric" placeholder="1500"></label>
+    </div>
+
+    <label>Note (optional)
+      <input id="note" placeholder="Extra info, pixel ID, BM note…" maxlength="200">
+    </label>
+
+    <p id="preview"></p>
+    <button class="main" id="save" disabled>🚀 Setup add karo</button>
+  </div>
+
+  <!-- Search & Filter -->
+  <div class="row card">
+    <input id="q" placeholder="🔍 Client ya channel search…">
+    <select id="filter">
+      <option value="">Sab setups</option>
+      <option value="ok">Chal rahe</option>
+      <option value="wa">Jaldi khatam (≤2 din)</option>
+      <option value="bad">Khatam ho gaye</option>
+    </select>
+  </div>
+
+  <div id="list"></div>
+
+  <!-- Backup -->
+  <div class="card" id="backup">
+    <div class="section-title"><span>🗂️ Backup &amp; Restore</span></div>
+    <p class="mu" style="margin-top:0">Sara data copy karke safe rakho, ya purana backup paste karke wapas lao.</p>
+    <input id="restoreText" placeholder="Backup JSON yahan paste karo…">
+    <div class="row acts" id="backupRow">
+      <button id="restore" type="button">Restore karo</button>
+    </div>
+    <p class="mu" id="backupMsg"></p>
+  </div>
+</main>
+
+<nav class="dock">
+  <button type="button" data-go="formCard">➕ Naya</button>
+  <button type="button" data-go="stats">📊 Hisab</button>
+  <button type="button" data-go="q">📋 Clients</button>
+</nav>
+
+<script>
+const $=i=>document.getElementById(i),DAY=864e5,KEY="adHisab_v2";
+let items={},col=null,editing=null,currentDp="",tgTimer=null;
+const FIELDS=["name","channel","chLink","dp","link","start","days","note","fee","paid"];
+const safe=u=>/^https?:\/\/\S+$/i.test(u||"");
+const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+const ms=s=>Date.parse(s+"T00:00:00Z");
+const fmt=t=>new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const shortFmt=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+const end=x=>ms(x.start)+x.days*DAY;
+
+function status(x){
+  const left=Math.round((end(x)-today)/DAY);
+  if(ms(x.start)>today)return["ok","Upcoming"];
+  if(left<0)return["bad","Expired"];
+  if(left===0)return["wa","Ends Today"];
+  return[left<=2?"wa":"ok",left+" din baaki"];
+}
+
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+
+function copyBtn(get,label="📋 Copy",cls=""){
+  const b=el("button",label,cls);b.type="button";
+  b.onclick=async()=>{
+    const text=get();let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+      const t=document.createElement("textarea");t.value=text;document.body.append(t);t.select();
+      try{ok=document.execCommand("copy")}catch(_){}t.remove();
+    }
+    b.textContent=ok?"✅ Copied!":"Copy failed";
+    setTimeout(()=>b.textContent=label,1500);
+  };
+  return b;
+}
+
+function setDpPreview(src,fallback="📢"){
+  currentDp=src||"";
+  const w=$("dpPreviewWrap");
+  w.replaceChildren();
+  if(currentDp){
+    const img=document.createElement("img");img.src=currentDp;img.alt="DP";
+    img.onerror=()=>{w.textContent=fallback};
+    w.append(img);
+    $("clearDpBtn").hidden=false;
+  }else{
+    w.textContent=fallback;
+    $("clearDpBtn").hidden=true;
+  }
+}
+
+/* Upload DP from Gallery (compressed to small DataURL so it saves fast) */
+$("dpFile").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement("canvas"),sz=128;
+      c.width=sz;c.height=sz;
+      const ctx=c.getContext("2d");
+      const min=Math.min(img.width,img.height);
+      ctx.drawImage(img,(img.width-min)/2,(img.height-min)/2,min,min,0,0,sz,sz);
+      setDpPreview(c.toDataURL("image/jpeg",0.82));
+      $("tgStatus").textContent="✅ Custom DP set ho gaya!";
+    };
+    img.src=ev.target.result;
+  };
+  r.readAsDataURL(f);
+};
+$("clearDpBtn").onclick=()=>{setDpPreview("");$("dpFile").value="";$("tgStatus").textContent="DP hata diya."};
+
+/* Telegram Public Channel Auto-Detect (Name + Same Unicode Font + DP) */
+function extractTgUrl(raw){
+  raw=(raw||"").trim();
+  if(!raw)return"";
+  if(/^@?[a-zA-Z0-9_]{4,}$/.test(raw))return"https://t.me/"+raw.replace(/^@/,"");
+  if(/^https?:\/\/(t\.me|telegram\.me)\//i.test(raw))return raw;
+  return"";
+}
+
+async function detectTelegram(){
+  const raw=$("chLink").value.trim();
+  const url=extractTgUrl(raw);
+  if(!url){$("tgStatus").textContent="Valid t.me/username link daalo.";return}
+  if(url.includes("/+")||url.includes("joinchat")){
+    $("tgStatus").textContent="Private invite link hai — Telegram auto-read nahi deta. Naam & DP manually daalo.";
+    return;
+  }
+  $("tgStatus").textContent="⏳ Telegram se fetch ho raha hai…";
+  $("fetchTgBtn").disabled=true;
+  try{
+    const proxy="https://api.allorigins.win/raw?url="+encodeURIComponent(url);
+    const res=await fetch(proxy);
+    if(!res.ok)throw new Error("Network error");
+    const html=await res.text();
+    const doc=new DOMParser().parseFromString(html,"text/html");
+    const ogTitle=doc.querySelector('meta[property="og:title"]')?.content?.trim()||"";
+    const tgTitle=doc.querySelector('.tgme_page_title span')?.textContent?.trim()||"";
+    const finalName=tgTitle||ogTitle.replace(/^Telegram:\s*Contact\s*@?/i,"").trim();
+    const ogImg=doc.querySelector('meta[property="og:image"]')?.content?.trim()||"";
+    if(finalName){
+      $("channel").value=finalName;
+      $("tgStatus").textContent="✅ Detected: "+finalName;
+    }else{
+      $("tgStatus").textContent="Naam nahi mila — manually type kar le.";
+    }
+    if(ogImg && /^https?:\/\//i.test(ogImg) && !ogImg.includes("telegram.org/img/t_logo")){
+      setDpPreview(ogImg,finalName?finalName[0]:"📢");
+    }
+  }catch(err){
+    $("tgStatus").textContent="Auto-detect blocked (internet/proxy issue). Naam & DP manually daalo.";
+  }
+  $("fetchTgBtn").disabled=false;
+}
+
+$("fetchTgBtn").onclick=detectTelegram;
+$("chLink").oninput=()=>{
+  clearTimeout(tgTimer);
+  const u=extractTgUrl($("chLink").value);
+  if(u && !u.includes("/+"))tgTimer=setTimeout(detectTelegram,900);
+};
+
+/* Render Dashboard */
+function render(){
+  const all=Object.entries(items);
+  const count=k=>all.filter(a=>status(a[1])[0]===k).length;
+  $("stats").replaceChildren(
+    ...[["ok","Active Ads"],["wa","Ending Soon"],["bad","Expired"]].map(([k,t])=>{
+      const d=el("div","","stat "+k);d.append(el("b",count(k)),el("span",t));return d;
+    })
+  );
+
+  const rs=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+  const due=all.reduce((n,[,x])=>n+Math.max(0,(x.fee||0)-(x.paid||0)),0);
+  const mon=new Date(today).toISOString().slice(0,7);
+  const sum=f=>all.reduce((n,[,x])=>n+f(x),0);
+
+  const w=el("div","","wallet");
+  w.append(el("div","💰 PENDING PAYMENT TO COLLECT","wallet-lbl"),el("div",rs(due),"wallet-amt"));
+  const mg=el("div","","money-grid");
+  for(const[t,v]of[["This Month",sum(x=>x.start.startsWith(mon)?x.fee||0:0)],["Total Business",sum(x=>x.fee||0)],["Total Collected",sum(x=>x.paid||0)]]){
+    const mb=el("div","","money-box");mb.append(el("small",t),el("strong",rs(v)));mg.append(mb);
+  }
+  w.append(mg);
+
+  const owe={};
+  for(const[,x]of all){
+    const b=Math.max(0,(x.fee||0)-(x.paid||0));
+    if(b>0){const k=x.name.toLowerCase();owe[k]=owe[k]||{name:x.name,sum:0};owe[k].sum+=b}
+  }
+  for(const o of Object.values(owe).sort((a,b)=>b.sum-a.sum)){
+    const r=el("div","","owe-row");
+    r.append(el("span",o.name),el("strong",rs(o.sum)));
+    r.onclick=()=>{$("q").value=o.name;$("filter").value="";render();$("q").scrollIntoView({behavior:"smooth"})};
+    w.append(r);
+  }
+  if(!due)w.append(el("div","✨ Sabhi payments clear hain!","mu"));
+  $("stats").append(w);
+
+  $("clients").replaceChildren(...[...new Set(all.map(a=>a[1].name))].map(n=>new Option(n)));
+
+  const q=$("q").value.toLowerCase(),f=$("filter").value;
+  const rows=all
+    .filter(([,x])=>(x.name+" "+(x.channel||"")+" "+(x.chLink||"")).toLowerCase().includes(q)&&(!f||status(x)[0]===f))
+    .sort((a,b)=>{const k=x=>end(x)<today?1e15-end(x):end(x);return k(a[1])-k(b[1])});
+
+  $("list").replaceChildren(...rows.map(([id,x])=>{
+    const c=el("div","","card"),s=status(x);
+    const left=Math.round((end(x)-today)/DAY);
+    const ran=Math.max(0,Math.min(x.days,Math.round((today-ms(x.start))/DAY)));
+
+    /* Header with DP + Name + Status Tag */
+    const hd=el("div","","c-head");
+    const dp=el("div","","c-dp");
+    if(x.dp){const img=document.createElement("img");img.src=x.dp;img.alt="";img.onerror=()=>dp.textContent=(x.channel||x.name||"A")[0].toUpperCase();dp.append(img)}
+    else dp.textContent=(x.channel||x.name||"A")[0].toUpperCase();
+    const ti=el("div","","c-title");
+    ti.append(el("span",x.name,"cname"),el("div",shortFmt(ms(x.start))+" → "+shortFmt(end(x))+" · "+ran+"/"+x.days+" din hue","c-sub"));
+    hd.append(dp,ti,el("span",s[1],"tag "+s[0]));
+    c.append(hd);
+
+    const bar=el("div","","bar "+s[0]),fill=el("i","");
+    fill.style.width=Math.max(4,Math.min(100,(today-ms(x.start))/DAY/x.days*100))+"%";
+    bar.append(fill);c.append(bar);
+
+    const line=(title,val,...btns)=>{
+      const d=el("div","","info-line"),t=el("div","");
+      t.append(el("small",title),el("span",val));
+      d.append(t,...btns);c.append(d);
+    };
+
+    if(x.channel){
+      const btns=[];
+      if(safe(x.chLink)){const a=el("a","Open","btn btn-xs");a.href=x.chLink;a.target="_blank";a.rel="noopener";btns.push(a)}
+      line("📢 Telegram Channel",x.channel,...btns);
+    }else if(safe(x.chLink)){
+      const a=el("a","Open","btn btn-xs");a.href=x.chLink;a.target="_blank";a.rel="noopener";
+      line("📢 Channel Link",x.chLink,a);
+    }
+
+    const camp="Alpha | "+x.name+" | "+new Date(ms(x.start)).toLocaleDateString("en-GB",{day:"2-digit",month:"short",timeZone:"UTC"}).replace(" ","-");
+    line("🏷️ Campaign Name",camp,copyBtn(()=>camp,"Copy","btn-xs"));
+
+    if(safe(x.link)){
+      const a=el("a","Open","btn btn-xs");a.href=x.link;a.target="_blank";a.rel="noopener";
+      line("🔗 Landing Page",x.link,copyBtn(()=>x.link,"Copy","btn-xs"),a);
+    }
+
+    const bal=Math.max(0,(x.fee||0)-(x.paid||0));
+    if(x.fee){
+      line("💳 Payment Status",bal?rs(bal)+" pending (Total "+rs(x.fee)+")":"✅ Paid in full ("+rs(x.fee)+")");
+    }
+    if(x.note)c.append(el("div","📝 "+x.note,"mu"));
+
+    /* Pro Client Status / Update Message Generator */
+    const statusMsg=()=>{
+      const statusText=left>0
+        ?`${left} day(s) remaining`
+        :left===0
+          ?`Ending TODAY (${x.days}-day plan completed)`
+          :`EXPIRED (${Math.abs(left)} day(s) ago)`;
+      const lines=[
+        `🚀 *ALPHA ADS AGENCY — CAMPAIGN STATUS*`,
+        `━━━━━━━━━━━━━━━━━━`,
+        `👤 *Client:* ${x.name}`,
+        x.channel?`📢 *Channel:* ${x.channel}`:null,
+        x.chLink?`🔗 *Channel Link:* ${x.chLink}`:null,
+        x.link?`🌐 *Landing Page:* ${x.link}`:null,
+        ``,
+        `📅 *Start Date:* ${fmt(ms(x.start))}`,
+        `🏁 *End Date:* ${fmt(end(x))}`,
+        `⏱️ *Progress:* ${ran} / ${x.days} days completed`,
+        `📌 *Status:* ${statusText}`,
+        x.fee?`\n💰 *PAYMENT SUMMARY*\n• Total Fee: ${rs(x.fee)}\n• Received: ${rs(x.paid||0)}\n• Pending Due: ${rs(bal)}`:null,
+        ``,
+        (left<=2||bal>0)
+          ?`⚠️ *Action Required:* To keep your ads running smoothly without interruption, please clear the renewal/pending payment.`
+          :`✅ Your ad campaign is active and running smoothly.`,
+        `— *Alpha Ads Agency*`
+      ].filter(Boolean);
+      return lines.join("\n");
+    };
+
+    /* Action Buttons */
+    const acts=el("div","","acts");
+    acts.append(copyBtn(statusMsg,"🧾 Copy Status",""));
+    const wa=el("a","📲 WhatsApp","btn btn-wa");
+    wa.href="https://wa.me/?text="+encodeURIComponent(statusMsg());
+    wa.target="_blank";wa.rel="noopener";acts.append(wa);
+
+    if(bal){
+      const pay=el("button","💵 Add Pay");pay.type="button";
+      pay.onclick=()=>{
+        pay.hidden=true;
+        const d=el("div","","row"),i=el("input",""),ok=el("button","Save");
+        i.type="number";i.min=1;i.placeholder="Amount ₹ (due "+bal+")";ok.type="button";
+        ok.onclick=async()=>{
+          const v=+i.value;if(!(v>0))return;ok.disabled=true;
+          const y={...x,paid:(x.paid||0)+v};
+          try{if(col)await col.doc(id).set(y);items[id]=y;local();render()}catch(e){ok.disabled=false}
+        };
+        d.append(i,ok);c.append(d);
+      };
+      acts.append(pay);
+    }
+
+    const renew=el("button","🔁 Renew");renew.type="button";
+    renew.onclick=()=>{
+      reset();
+      for(const k of["name","channel","chLink","dp","link","days","fee"])if($(k))$(k).value=x[k]||"";
+      setDpPreview(x.dp||"",(x.channel||x.name||"A")[0].toUpperCase());
+      $("start").value=new Date(Math.max(end(x),today)).toISOString().slice(0,10);
+      preview();scrollTo({top:0,behavior:"smooth"});
+    };
+    const ed=el("button","✏️ Edit");ed.type="button";
+    ed.onclick=()=>{
+      editing=id;$("formHeading").textContent="✏️ Edit Setup";
+      for(const k of["name","channel","chLink","link","start","days","note","fee","paid"])$(k).value=x[k]||"";
+      setDpPreview(x.dp||"",(x.channel||x.name||"A")[0].toUpperCase());
+      $("save").textContent="💾 Changes save karo";preview();scrollTo({top:0,behavior:"smooth"});
+    };
+    const del=el("button","🗑️","btn-danger");del.type="button";
+    del.onclick=async()=>{
+      if(!del.dataset.sure){del.dataset.sure=1;del.textContent="Pakka?";return}
+      try{if(col)await col.doc(id).delete();delete items[id];if(editing===id)reset();local();render()}catch(e){}
+    };
+
+    acts.append(renew,ed,del);
+    c.append(acts);
+    return c;
+  }));
+
+  if(!rows.length)$("list").append(el("div",all.length?"Koi match nahi mila.":"Abhi koi client setup nahi hai. Upar se add karo!","card mu"));
+}
+
+function local(){if(!col)try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+function preview(){
+  const s=$("start").value,d=+$("days").value;
+  $("preview").textContent=s&&d>0&&d<=3650?`📅 End Date: ${fmt(end({start:s,days:d}))}`:"";
+}
+function reset(){
+  editing=null;$("formHeading").textContent="⚡ Naya Ad Setup";
+  for(const k of["name","channel","chLink","link","days","note","fee","paid"])$(k).value="";
+  $("dpFile").value="";setDpPreview("");
+  $("tgStatus").textContent="Link dalte hi Channel Name + DP auto-detect hoga";
+  $("start").valueAsDate=new Date(today);
+  $("save").textContent="🚀 Setup add karo";preview();
+}
+$("resetBtn").onclick=reset;
+
+$("save").onclick=async()=>{
+  const x={
+    name:$("name").value.trim(),
+    channel:$("channel").value.trim(),
+    chLink:$("chLink").value.trim(),
+    dp:currentDp,
+    link:$("link").value.trim(),
+    start:$("start").value,
+    days:+$("days").value,
+    note:$("note").value.trim(),
+    fee:Math.max(0,+$("fee").value||0),
+    paid:Math.max(0,+$("paid").value||0)
+  };
+  if(x.link&&!safe(x.link)){$("preview").textContent="Landing page link https:// se shuru hona chahiye.";return}
+  if(!x.name||!x.start||!Number.isInteger(x.days)||x.days<1||x.days>3650){$("preview").textContent="Naam, date aur din sahi se bharo.";return}
+  const id=editing||"s"+Date.now();$("save").disabled=true;
+  try{if(col)await col.doc(id).set(x);items[id]=x;local();reset();render()}
+  catch(e){$("preview").textContent="Save nahi hua, dobara try karo."}
+  $("save").disabled=false;
+};
+
+$("start").oninput=$("days").oninput=preview;
+$("q").oninput=$("filter").onchange=render;
+$("backupRow").prepend(copyBtn(()=>JSON.stringify(items),"📤 Backup copy karo"));
+$("restore").onclick=async()=>{
+  let n=0;
+  try{
+    for(const[id,x]of Object.entries(JSON.parse($("restoreText").value))){
+      if(!/^s\d+$/.test(id)||!x||typeof x.name!=="string"||!/^\d{4}-\d\d-\d\d$/.test(x.start)||!(x.days>=1&&x.days<=3650))continue;
+      const y={};for(const k of FIELDS)y[k]=["days","fee","paid"].includes(k)?Math.max(0,+x[k]||0):String(x[k]||"");
+      if(col)await col.doc(id).set(y);items[id]=y;n++;
+    }
+    local();render();$("backupMsg").textContent=`✅ ${n} setup wapas aa gaye.`;
+  }catch(e){$("backupMsg").textContent="Restore failed — poora JSON backup paste karo."}
+};
+
+document.querySelectorAll(".dock button").forEach(b=>b.onclick=()=>{
+  const t=$(b.dataset.go);(t.closest(".card")||t).scrollIntoView({behavior:"smooth"});
+});
+
+function ready(msg){$("info").textContent=msg;$("save").disabled=false;render()}
+(async()=>{
+  reset();
+  try{
+    const db=window.claude&&await claude.use("db"),user=db&&await claude.use("user");
+    if(db&&user){
+      const c=db.collection("data/users/"+await user.id());
+      c.onSnapshot(s=>{col=c;const o={};s.docs.forEach(d=>o[d.id]=d.data());delete o._link;items=o;ready("Synced to account")},
+      ()=>ready("Offline mode (local save)"));
+      return;
+    }
+  }catch(e){}
+  try{
+    const old=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("adHisab")||"{}");
+    delete old._link;items=old;
+  }catch(e){}
+  ready("Saved in this browser");
+})();
+</script>
+</body>
+</html>
